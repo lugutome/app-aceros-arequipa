@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="EcoSteel Data Hub - Módulo Ambiental y Sostenibilidad de Aceros Arequipa. Gestión de huella de carbono, emisiones, consumo de agua e iniciativas ecológicas.">
+    <title>Aceros Arequipa | Módulo Ambiental y Sostenibilidad</title>
+    <link rel="icon" type="image/jpeg" href="img/logo-aceros-arequipa.jpg">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/ambiental.css">
+</head>
+
+<body>
+
+    <!-- ==================== TOP BAR ==================== -->
+    <header class="topbar" id="topbar">
+        <span class="topbar__badge">3</span>
+        <span class="topbar__title">Módulo Ambiental y Sostenibilidad</span>
+    </header>
+
+    <!-- ==================== SIDEBAR ==================== -->
+    <aside class="sidebar" id="sidebar">
+        <!-- Logo -->
+        <div class="sidebar__logo">
+            <img src="img/logo-aceros-arequipa.jpg" alt="Aceros Arequipa">
+        </div>
+
+        <!-- Navigation -->
+        <nav class="sidebar__nav">
+            <!-- Inicio -->
+            <a class="sidebar__nav-item" href="dashboard.html" id="navInicio">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+                    <polyline points="9 22 9 12 15 12 15 22" />
+                </svg>
+                Inicio
+            </a>
+            <!-- Producción -->
+            <a class="sidebar__nav-item" href="produccion.html" id="navProduccion">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <path d="M2 20h20" />
+                    <path d="M5 20V8l5 4V4l5 4V2l5 4v14" />
+                </svg>
+                Producción
+            </a>
+            <!-- Ambiental -->
+            <a class="sidebar__nav-item active" href="ambiental.html" id="navAmbiental">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <path d="M17 8C17 5.24 14.76 3 12 3S7 5.24 7 8c0 3.53 5 9 5 9s5-5.47 5-9z" />
+                    <path d="M12 17v4" />
+                    <path d="M8 21h8" />
+                    <circle cx="12" cy="8" r="2" />
+                </svg>
+                Ambiental
+            </a>
+            <!-- Seguridad Laboral -->
+            <a class="sidebar__nav-item" href="seguridad.html" id="navSeguridad">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                </svg>
+                Seguridad Laboral
+            </a>
+            <!-- Alertas -->
+            <a class="sidebar__nav-item" href="alertas.html" id="navAlertas">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
+                    <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+                </svg>
+                Alertas
+            </a>
+            <!-- Reportes -->
+            <a class="sidebar__nav-item" href="reportes.html" id="navReportes">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                    <polyline points="14 2 14 8 20 8" />
+                    <line x1="16" y1="13" x2="8" y2="13" />
+                    <line x1="16" y1="17" x2="8" y2="17" />
+                    <polyline points="10 9 9 9 8 9" />
+                </svg>
+                Reportes
+            </a>
+            <!-- Salir -->
+            <a class="sidebar__nav-item" href="index.html" id="navSalir">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+                    <polyline points="16 17 21 12 16 7" />
+                    <line x1="21" y1="12" x2="9" y2="12" />
+                </svg>
+                Salir
+            </a>
+        </nav>
+
+        <!-- User -->
+        <div class="sidebar__user" id="sidebarUser">
+            <div class="sidebar__avatar">JM</div>
+            <div class="sidebar__user-info">
+                <div class="sidebar__user-name">José Martínez</div>
+                <div class="sidebar__user-role">Gerente General</div>
+            </div>
+            <svg class="sidebar__user-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6 9 12 15 18 9" />
+            </svg>
+        </div>
+    </aside>
+
+    <!-- ==================== MAIN CONTENT ==================== -->
+    <main class="main" id="mainContent">
+
+        <!-- Header -->
+        <div class="main__header">
+            <div class="main__header-left">
+                <h1>EcoSteel Data Hub</h1>
+                <p>Gestión ambiental y sostenibilidad</p>
+            </div>
+            <div class="main__header-right">
+                <!-- Date -->
+                <div class="header-meta" id="headerDate">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+                        <line x1="16" y1="2" x2="16" y2="6" />
+                        <line x1="8" y1="2" x2="8" y2="6" />
+                        <line x1="3" y1="10" x2="21" y2="10" />
+                    </svg>
+                    22 may. 2025 08:30
+                </div>
+                <!-- Filters -->
+                <button class="header-btn" id="btnFilters">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3" />
+                    </svg>
+                    Filtros
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round" style="width:12px;height:12px;">
+                        <polyline points="6 9 12 15 18 9" />
+                    </svg>
+                </button>
+                <!-- Help -->
+                <button class="header-icon-btn" id="btnHelp" aria-label="Ayuda">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10" />
+                        <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
+                        <line x1="12" y1="17" x2="12.01" y2="17" />
+                    </svg>
+                </button>
+                <!-- Notifications -->
+                <button class="header-icon-btn" id="btnNotifications" aria-label="Notificaciones">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
+                        <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+                    </svg>
+                    <span class="notification-badge">6</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- ========== KPI CARDS ROW (5 Columns) ========== -->
+        <section class="kpi-row kpi-row--5cols" id="kpiRow">
+
+            <!-- Emisiones CO₂ -->
+            <div class="kpi-card" id="kpiEmisionesCO2">
+                <div class="kpi-card__header">
+                    <div class="kpi-card__icon kpi-card__icon--blue">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 2v2" />
+                            <path d="M12 20v2" />
+                            <circle cx="12" cy="12" r="3" />
+                            <path d="M4.93 4.93l1.41 1.41" />
+                            <path d="M17.66 17.66l1.41 1.41" />
+                            <path d="M2 12h2" />
+                            <path d="M20 12h2" />
+                            <path d="M6.34 17.66l-1.41 1.41" />
+                            <path d="M19.07 4.93l-1.41 1.41" />
+                        </svg>
+                    </div>
+                    <span class="kpi-card__label">Emisiones CO₂ (hoy)</span>
+                </div>
+                <div class="kpi-card__value" data-counter="132540">0</div>
+                <div class="kpi-card__unit">t CO₂e</div>
+                <div class="kpi-card__trend kpi-card__trend--down-good">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                        <polyline points="23 18 13.5 8.5 8.5 13.5 1 6" />
+                    </svg>
+                    ↓ 8.6% vs. ayer
+                </div>
+            </div>
+
+            <!-- Consumo energético -->
+            <div class="kpi-card" id="kpiConsumoEnergia">
+                <div class="kpi-card__header">
+                    <div class="kpi-card__icon kpi-card__icon--blue">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round">
+                            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+                        </svg>
+                    </div>
+                    <span class="kpi-card__label">Consumo energético (hoy)</span>
+                </div>
+                <div class="kpi-card__value" data-counter="892410">0</div>
+                <div class="kpi-card__unit">GJ</div>
+                <div class="kpi-card__trend kpi-card__trend--down-good">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                        <polyline points="23 18 13.5 8.5 8.5 13.5 1 6" />
+                    </svg>
+                    ↓ 4.2% vs. ayer
+                </div>
+            </div>
+
+            <!-- Consumo de agua -->
+            <div class="kpi-card" id="kpiConsumoAgua">
+                <div class="kpi-card__header">
+                    <div class="kpi-card__icon kpi-card__icon--blue">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z" />
+                        </svg>
+                    </div>
+                    <span class="kpi-card__label">Consumo de agua (hoy)</span>
+                </div>
+                <div class="kpi-card__value" data-counter="1245680">0</div>
+                <div class="kpi-card__unit">m³</div>
+                <div class="kpi-card__trend kpi-card__trend--up-bad">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                        <polyline points="23 6 13.5 15.5 8.5 10.5 1 18" />
+                    </svg>
+                    ↑ 3.1% vs. ayer
+                </div>
+            </div>
+
+            <!-- Residuos aprovechados -->
+            <div class="kpi-card" id="kpiResiduosAprovechados">
+                <div class="kpi-card__header">
+                    <div class="kpi-card__icon kpi-card__icon--green">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67" />
+                        </svg>
+                    </div>
+                    <span class="kpi-card__label">Residuos aprovechados</span>
+                </div>
+                <div class="kpi-card__value">87.3%</div>
+                <div class="kpi-card__unit">del total generado</div>
+                <div class="kpi-card__trend kpi-card__trend--up-good">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                        <polyline points="23 6 13.5 15.5 8.5 10.5 1 18" />
+                    </svg>
+                    ↑ 3.7% vs. ayer
+                </div>
+            </div>
+
+            <!-- Índice ESG -->
+            <div class="kpi-card" id="kpiIndiceESG">
+                <div class="kpi-card__header">
+                    <div class="kpi-card__icon kpi-card__icon--green">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z" />
+                            <path d="M12 6v6l4 2" />
+                        </svg>
+                    </div>
+                    <span class="kpi-card__label">Índice ESG</span>
+                </div>
+                <div class="kpi-card__value">72/100</div>
+                <div class="kpi-card__unit">Desempeño bueno</div>
+                <div class="kpi-card__trend" style="color: var(--green-500); font-weight: 600;">
+                    Sostenible
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== MIDDLE ROW ========== -->
+        <section class="environmental-grid--mid" id="midRow">
+
+            <!-- Huella de carbono -->
+            <div class="card" id="cardHuellaCarbono">
+                <div class="card__title">
+                    Huella de carbono t CO₂e
+                </div>
+                <div class="line-chart-container">
+                    <div class="line-chart-wrapper">
+                        <!-- Grid Lines -->
+                        <div class="chart-grid-line" style="bottom: 0%;"><span class="chart-grid-val">0</span></div>
+                        <div class="chart-grid-line" style="bottom: 25%;"><span class="chart-grid-val">50K</span></div>
+                        <div class="chart-grid-line" style="bottom: 50%;"><span class="chart-grid-val">100K</span></div>
+                        <div class="chart-grid-line" style="bottom: 75%;"><span class="chart-grid-val">150K</span></div>
+                        <div class="chart-grid-line" style="bottom: 100%;"><span class="chart-grid-val">200K</span>
+                        </div>
+
+                        <svg class="line-chart-svg" viewBox="0 0 320 150" preserveAspectRatio="none">
+                            <!-- Real path (Blue) -->
+                            <path class="carbon-real-path" d="" fill="none" stroke="#2264B5" stroke-width="2.5"
+                                stroke-linecap="round"></path>
+                            <!-- Goal path (Green dashed) -->
+                            <path class="carbon-goal-path" d="" fill="none" stroke="#22C55E" stroke-dasharray="4 4"
+                                stroke-width="2" stroke-linecap="round"></path>
+                        </svg>
+                    </div>
+                </div>
+                <div class="chart-x-axis"
+                    style="padding-left: 28px; justify-content: space-between; font-size: 0.65rem;">
+                    <span>Ene</span><span>Feb</span><span>Mar</span><span>Abr</span><span>May</span><span>Jun</span>
+                    <span>Jul</span><span>Ago</span><span>Sep</span><span>Oct</span><span>Nov</span><span>Dic</span>
+                </div>
+                <div class="legend-row">
+                    <span class="legend-item"><span class="legend-dot" style="background-color: #2264B5;"></span>
+                        Real</span>
+                    <span class="legend-item"><span class="legend-line-dashed"
+                            style="border-top: 2px dashed #22C55E;"></span> Meta 2030</span>
+                </div>
+            </div>
+
+            <!-- Mapa de emisiones -->
+            <div class="card" id="cardMapaEmisiones">
+                <div class="card__title">
+                    Mapa de emisiones por planta (hoy)
+                </div>
+                <div class="map-container"
+                    style="background-color: #EFF6FF; height: 180px; position: relative; overflow: hidden; border-radius: 8px;">
+                    <!-- Simple map background path -->
+                    <svg viewBox="0 0 200 180" style="width: 100%; height: 100%; position: absolute; top:0; left:0;">
+                        <path
+                            d="M50,10 L100,5 L140,25 L160,50 L150,90 L140,110 L110,150 L90,170 L70,160 L50,130 L40,90 Z"
+                            fill="#E2E8F0" stroke="#CBD5E1" stroke-width="1.5"></path>
+                    </svg>
+
+                    <!-- Bubble Lima (Green) -->
+                    <div class="map-bubble bubble--green" style="top: 25%; left: 35%;">
+                        <span class="bubble-title">LIMA</span>
+                        <span class="bubble-value">32K</span>
+                    </div>
+
+                    <!-- Bubble Pisco (Red) -->
+                    <div class="map-bubble bubble--red" style="top: 55%; left: 45%;">
+                        <span class="bubble-title">PISCO</span>
+                        <span class="bubble-value">96K</span>
+                    </div>
+
+                    <!-- Bubble Arequipa (Orange) -->
+                    <div class="map-bubble bubble--orange" style="top: 75%; left: 65%;">
+                        <span class="bubble-title">AREQUIPA</span>
+                        <span class="bubble-value">72K</span>
+                    </div>
+
+                    <!-- Zoom Controls -->
+                    <div class="map-zoom">
+                        <button aria-label="Acercar">+</button>
+                        <button aria-label="Alejar">−</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Predicción emisiones CO2 -->
+            <div class="card" id="cardPrediccionEmisiones">
+                <div class="card__title">
+                    Predicción de emisiones CO₂ (próximo mes)
+                </div>
+                <div class="prediction-header">
+                    <span class="pred-label">Predicción IA</span>
+                    <span class="pred-value">-12.4% <span class="pred-sub">vs. mes actual</span></span>
+                </div>
+                <div class="line-chart-container" style="margin-top: 15px;">
+                    <div class="line-chart-wrapper" style="height: 100px;">
+                        <svg class="line-chart-svg" viewBox="0 0 200 80" preserveAspectRatio="none">
+                            <path class="pred-real-path" d="" fill="none" stroke="#2264B5" stroke-width="2.5"></path>
+                            <path class="pred-prediction-path" d="" fill="none" stroke="#22C55E" stroke-width="2"
+                                stroke-linecap="round"></path>
+                        </svg>
+                    </div>
+                </div>
+                <div class="chart-x-axis" style="padding-left: 0; justify-content: space-between; font-size: 0.65rem;">
+                    <span>Actual</span>
+                    <span>Sem 1</span>
+                    <span>Sem 2</span>
+                    <span>Sem 3</span>
+                    <span>Sem 4</span>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- ========== BOTTOM ROW ========== -->
+        <section class="environmental-grid--bottom" id="bottomRow">
+
+            <!-- Comparación con meta 2030 -->
+            <div class="card" id="cardMetas2030">
+                <div class="card__title">Comparación con meta 2030</div>
+                <div class="metas-columns">
+                    <!-- Left list -->
+                    <div class="metas-list">
+                        <!-- Meta 1 -->
+                        <div class="meta-item">
+                            <span class="meta-item__label">Reducción de emisiones CO₂</span>
+                            <span class="meta-item__change meta-item__change--red">-30%</span>
+                            <div class="meta-item__bar-wrap">
+                                <div class="meta-item__bar">
+                                    <div class="meta-item__bar-fill" data-width="58" style="width:0%;"></div>
+                                </div>
+                                <span class="meta-item__bar-value">58%</span>
+                            </div>
+                        </div>
+                        <!-- Meta 2 -->
+                        <div class="meta-item">
+                            <span class="meta-item__label">Eficiencia energética</span>
+                            <span class="meta-item__change meta-item__change--green">+20%</span>
+                            <div class="meta-item__bar-wrap">
+                                <div class="meta-item__bar">
+                                    <div class="meta-item__bar-fill" data-width="55" style="width:0%;"></div>
+                                </div>
+                                <span class="meta-item__bar-value">55%</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right list -->
+                    <div class="metas-list">
+                        <!-- Meta 3 -->
+                        <div class="meta-item">
+                            <span class="meta-item__label">Aprovechamiento de residuos</span>
+                            <span class="meta-item__change meta-item__change--green">+95%</span>
+                            <div class="meta-item__bar-wrap">
+                                <div class="meta-item__bar">
+                                    <div class="meta-item__bar-fill" data-width="64" style="width:0%;"></div>
+                                </div>
+                                <span class="meta-item__bar-value">64%</span>
+                            </div>
+                        </div>
+                        <!-- Meta 4 -->
+                        <div class="meta-item">
+                            <span class="meta-item__label">Consumo de agua</span>
+                            <span class="meta-item__change meta-item__change--green">-15%</span>
+                            <div class="meta-item__bar-wrap">
+                                <div class="meta-item__bar">
+                                    <div class="meta-item__bar-fill" data-width="46" style="width:0%;"></div>
+                                </div>
+                                <span class="meta-item__bar-value">46%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Iniciativas activas -->
+            <div class="card" id="cardIniciativas">
+                <div class="card__title">Iniciativas activas</div>
+                <ul class="iniciativas-list">
+                    <li>
+                        <span class="iniciativas-dot"></span>
+                        Uso de chatarra reciclada
+                    </li>
+                    <li>
+                        <span class="iniciativas-dot"></span>
+                        Optimización de hornos eléctricos
+                    </li>
+                    <li>
+                        <span class="iniciativas-dot"></span>
+                        Reciclaje de agua en planta industrial
+                    </li>
+                    <li>
+                        <span class="iniciativas-dot"></span>
+                        Proyectos de energía renovable
+                    </li>
+                </ul>
+                <a href="#" class="card__link" id="linkIniciativas" style="margin-top: 10px;">
+                    Ver todas las iniciativas
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round" style="width:14px;height:14px;">
+                        <line x1="5" y1="12" x2="19" y2="12" />
+                        <polyline points="12 5 19 12 12 19" />
+                    </svg>
+                </a>
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="js/ambiental.js"></script>
+</body>
+
+</html>

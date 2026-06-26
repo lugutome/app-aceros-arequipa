@@ -1,0 +1,451 @@
+/* ============================================
+   Aceros Arequipa – Pantalla de Producción
+   ============================================ */
+
+/* ---------- Grid Layouts ---------- */
+.kpi-row--4cols {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+    margin-bottom: 20px;
+}
+
+.production-grid--mid {
+    display: grid;
+    grid-template-columns: 2.2fr 1.3fr 1.2fr;
+    gap: 14px;
+    margin-bottom: 20px;
+}
+
+.production-grid--bottom {
+    display: grid;
+    grid-template-columns: 1.5fr 1.2fr;
+    gap: 14px;
+    margin-bottom: 20px;
+}
+
+/* ---------- Line Chart (Producción por hora) ---------- */
+.chart-y-axis-label {
+    font-size: 0.72rem;
+    color: var(--gray-400);
+    margin-bottom: 8px;
+}
+
+.line-chart-container {
+    padding-left: 28px; /* space for Y axis labels */
+    margin-top: 10px;
+}
+
+.line-chart-wrapper {
+    position: relative;
+    height: 180px;
+    width: 100%;
+}
+
+.chart-grid-line {
+    position: absolute;
+    left: 0;
+    right: 0;
+    border-top: 1px dashed var(--gray-200);
+    width: 100%;
+}
+
+.chart-grid-val {
+    position: absolute;
+    left: -28px;
+    transform: translateY(-50%);
+    font-size: 0.7rem;
+    color: var(--gray-400);
+    width: 24px;
+    text-align: right;
+}
+
+.line-chart-svg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 2;
+    overflow: visible;
+}
+
+/* Tooltip & Markers */
+.tooltip-projection-line {
+    position: absolute;
+    bottom: 0;
+    width: 0;
+    border-left: 1px dashed var(--blue-500);
+    z-index: 1;
+    transform: translateX(-50%);
+}
+
+.chart-marker {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: var(--blue-600);
+    border: 2px solid var(--white);
+    transform: translate(-50%, 50%);
+    z-index: 4;
+    cursor: pointer;
+    transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.chart-marker:hover, 
+.chart-marker.active {
+    transform: translate(-50%, 50%) scale(1.4);
+    box-shadow: 0 0 0 4px rgba(34, 100, 181, 0.2);
+    background-color: var(--white);
+    border-color: var(--blue-600);
+}
+
+.chart-tooltip-box {
+    position: absolute;
+    bottom: 16px;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: var(--white);
+    border: 1px solid var(--gray-200);
+    padding: 6px 10px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-card-hover);
+    white-space: nowrap;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    z-index: 50;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity var(--transition);
+}
+
+.chart-marker.active .chart-tooltip-box,
+.chart-marker:hover .chart-tooltip-box {
+    opacity: 1;
+}
+
+.tooltip-time {
+    font-size: 0.65rem;
+    font-weight: 500;
+    color: var(--gray-400);
+}
+
+.tooltip-value {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--gray-900);
+}
+
+.chart-x-axis {
+    display: flex;
+    justify-content: space-between;
+    padding-top: 10px;
+    padding-left: 28px;
+    font-size: 0.72rem;
+    color: var(--gray-400);
+}
+
+.chart-x-axis span {
+    width: 40px;
+    text-align: center;
+}
+
+.chart-x-axis span:first-child {
+    text-align: left;
+}
+
+.chart-x-axis span:last-child {
+    text-align: right;
+}
+
+/* ---------- Donut Chart override (align legend better) ---------- */
+#cardProduccionPlanta .donut-section {
+    flex-direction: column;
+    justify-content: center;
+    gap: 16px;
+    padding: 10px 0;
+}
+
+#cardProduccionPlanta .donut-legend {
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-around;
+    gap: 4px;
+    margin-top: 10px;
+}
+
+#cardProduccionPlanta .donut-legend__item {
+    font-size: 0.75rem;
+    gap: 6px;
+}
+
+#cardProduccionPlanta .donut-legend__pct {
+    font-weight: 700;
+    color: var(--gray-800);
+    min-width: unset;
+}
+
+/* ---------- Sistemas Conectados ---------- */
+.systems-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 16px;
+    padding: 4px 0;
+}
+
+.system-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--gray-100);
+}
+
+.system-item:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.system-item__left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.system-item__icon {
+    width: 28px;
+    height: 28px;
+    border-radius: 6px;
+    background-color: var(--blue-50);
+    color: var(--blue-600);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.system-item__icon svg {
+    width: 15px;
+    height: 15px;
+}
+
+.system-item__name {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--gray-800);
+}
+
+.badge-status--green {
+    background-color: var(--green-100);
+    color: var(--green-500);
+    font-size: 0.72rem;
+    font-weight: 600;
+    padding: 4px 8px;
+    border-radius: 6px;
+}
+
+/* ---------- Rendimiento por Línea ---------- */
+.table-container {
+    overflow-x: auto;
+    width: 100%;
+}
+
+.performance-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.performance-table th {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    color: var(--gray-400);
+    font-weight: 600;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--gray-200);
+}
+
+.performance-table td {
+    padding: 12px 4px;
+    font-size: 0.82rem;
+    color: var(--gray-700);
+    border-bottom: 1px solid var(--gray-100);
+}
+
+.performance-table tr:last-child td {
+    border-bottom: none;
+}
+
+.status-indicator {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 500;
+}
+
+.status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+.status-dot--green { background-color: var(--green-500); }
+.status-dot--yellow { background-color: var(--yellow-500); }
+.status-dot--orange { background-color: var(--orange-500); }
+.status-dot--red { background-color: var(--red-500); }
+
+.text-bold {
+    font-weight: 700;
+    color: var(--gray-900);
+}
+
+.text-semibold {
+    font-weight: 600;
+    color: var(--gray-800);
+}
+
+/* ---------- Consumo Energético Bar Chart ---------- */
+.bar-chart-container {
+    display: flex;
+    height: 180px;
+    gap: 12px;
+    position: relative;
+    padding-left: 24px; /* Space for Y axis */
+    margin-top: 10px;
+}
+
+.bar-chart-y-axis {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 24px; /* Align with label row */
+    width: 18px;
+    font-size: 0.7rem;
+    color: var(--gray-400);
+    text-align: right;
+}
+
+.bar-chart-bars-container {
+    display: flex;
+    flex: 1;
+    justify-content: space-between;
+    align-items: flex-end;
+    position: relative;
+    height: 100%;
+    border-bottom: 1px solid var(--gray-200);
+    padding-bottom: 24px; /* labels row offset */
+}
+
+.bar-chart-grid-line {
+    position: absolute;
+    left: 0;
+    right: 0;
+    border-top: 1px dashed var(--gray-200);
+    width: 100%;
+    z-index: 0;
+}
+
+.bar-column {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex: 1;
+    z-index: 2;
+    height: 100%;
+    justify-content: flex-end;
+    position: relative;
+}
+
+.bar-fill-wrapper {
+    width: 28px;
+    height: calc(100% - 24px);
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    position: relative;
+    margin-bottom: 6px;
+}
+
+.bar-fill {
+    width: 100%;
+    border-radius: 4px 4px 0 0;
+    cursor: pointer;
+    transition: height 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.bar-fill:hover {
+    filter: brightness(1.08);
+}
+
+.bar-value-label {
+    position: absolute;
+    top: -18px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--gray-900);
+    text-align: center;
+    width: 100%;
+}
+
+.bar-label {
+    position: absolute;
+    bottom: 0;
+    font-size: 0.7rem;
+    color: var(--gray-400);
+    white-space: nowrap;
+    text-align: center;
+}
+
+/* ---------- Responsive Breakpoints ---------- */
+@media (max-width: 1280px) {
+    .kpi-row--4cols {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .production-grid--mid {
+        grid-template-columns: 1.5fr 1fr;
+    }
+    /* Move systems connected below on mid-wide screens */
+    #cardSistemasConectados {
+        grid-column: span 2;
+    }
+}
+
+@media (max-width: 1024px) {
+    .production-grid--mid {
+        grid-template-columns: 1fr;
+    }
+    #cardSistemasConectados {
+        grid-column: span 1;
+    }
+    .production-grid--bottom {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .kpi-row--4cols {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+    .bar-fill-wrapper {
+        width: 18px;
+    }
+    .line-chart-container {
+        padding-left: 20px;
+    }
+    .chart-x-axis {
+        padding-left: 20px;
+        font-size: 0.65rem;
+    }
+}

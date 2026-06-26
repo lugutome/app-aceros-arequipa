@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="EcoSteel Data Hub - Centro de Producción Inteligente de Aceros Arequipa. Monitoreo de producción en tiempo real, eficiencia por líneas y consumo energético.">
+    <title>Aceros Arequipa | Centro de Producción Inteligente</title>
+    <link rel="icon" type="image/jpeg" href="img/logo-aceros-arequipa.jpg">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/produccion.css">
+</head>
+
+<body>
+
+    <!-- ==================== TOP BAR ==================== -->
+    <header class="topbar" id="topbar">
+        <span class="topbar__badge">2</span>
+        <span class="topbar__title">Centro de Producción Inteligente</span>
+    </header>
+
+    <!-- ==================== SIDEBAR ==================== -->
+    <aside class="sidebar" id="sidebar">
+
+        <!-- Logo -->
+        <div class="sidebar__logo">
+            <img src="img/logo-aceros-arequipa.jpg" alt="Aceros Arequipa">
+        </div>
+
+        <!-- Navigation -->
+        <nav class="sidebar__nav">
+            <!-- Inicio -->
+            <a class="sidebar__nav-item" href="dashboard.html" id="navInicio">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+                    <polyline points="9 22 9 12 15 12 15 22" />
+                </svg>
+                Inicio
+            </a>
+            <!-- Producción -->
+            <a class="sidebar__nav-item active" href="produccion.html" id="navProduccion">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <path d="M2 20h20" />
+                    <path d="M5 20V8l5 4V4l5 4V2l5 4v14" />
+                </svg>
+                Producción
+            </a>
+            <!-- Ambiental -->
+            <a class="sidebar__nav-item" href="ambiental.html" id="navAmbiental">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <path d="M17 8C17 5.24 14.76 3 12 3S7 5.24 7 8c0 3.53 5 9 5 9s5-5.47 5-9z" />
+                    <path d="M12 17v4" />
+                    <path d="M8 21h8" />
+                    <circle cx="12" cy="8" r="2" />
+                </svg>
+                Ambiental
+            </a>
+            <!-- Seguridad Laboral -->
+            <a class="sidebar__nav-item" href="seguridad.html" id="navSeguridad">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                </svg>
+                Seguridad Laboral
+            </a>
+            <!-- Alertas -->
+            <a class="sidebar__nav-item" href="alertas.html" id="navAlertas">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
+                    <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+                </svg>
+                Alertas
+            </a>
+            <!-- Reportes -->
+            <a class="sidebar__nav-item" href="reportes.html" id="navReportes">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                    <polyline points="14 2 14 8 20 8" />
+                    <line x1="16" y1="13" x2="8" y2="13" />
+                    <line x1="16" y1="17" x2="8" y2="17" />
+                    <polyline points="10 9 9 9 8 9" />
+                </svg>
+                Reportes
+            </a>
+            <!-- Salir -->
+            <a class="sidebar__nav-item" href="index.html" id="navSalir">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+                    <polyline points="16 17 21 12 16 7" />
+                    <line x1="21" y1="12" x2="9" y2="12" />
+                </svg>
+                Salir
+            </a>
+        </nav>
+
+        <!-- User -->
+        <div class="sidebar__user" id="sidebarUser">
+            <div class="sidebar__avatar">JM</div>
+            <div class="sidebar__user-info">
+                <div class="sidebar__user-name">José Martínez</div>
+                <div class="sidebar__user-role">Gerente General</div>
+            </div>
+            <svg class="sidebar__user-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6 9 12 15 18 9" />
+            </svg>
+        </div>
+    </aside>
+
+    <!-- ==================== MAIN CONTENT ==================== -->
+    <main class="main" id="mainContent">
+
+        <!-- Header -->
+        <div class="main__header">
+            <div class="main__header-left">
+                <h1>EcoSteel Data Hub</h1>
+                <p>Monitoreo de producción en tiempo real</p>
+            </div>
+            <div class="main__header-right">
+                <!-- Date -->
+                <div class="header-meta" id="headerDate">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+                        <line x1="16" y1="2" x2="16" y2="6" />
+                        <line x1="8" y1="2" x2="8" y2="6" />
+                        <line x1="3" y1="10" x2="21" y2="10" />
+                    </svg>
+                    22 may. 2025 08:30
+                </div>
+                <!-- Filters -->
+                <button class="header-btn" id="btnFilters">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3" />
+                    </svg>
+                    Filtros
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round" style="width:12px;height:12px;">
+                        <polyline points="6 9 12 15 18 9" />
+                    </svg>
+                </button>
+                <!-- Help -->
+                <button class="header-icon-btn" id="btnHelp" aria-label="Ayuda">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10" />
+                        <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
+                        <line x1="12" y1="17" x2="12.01" y2="17" />
+                    </svg>
+                </button>
+                <!-- Notifications -->
+                <button class="header-icon-btn" id="btnNotifications" aria-label="Notificaciones">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
+                        <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+                    </svg>
+                    <span class="notification-badge">6</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- ========== KPI CARDS ROW (4 Columns) ========== -->
+        <section class="kpi-row kpi-row--4cols" id="kpiRow">
+
+            <!-- Producción total (hoy) -->
+            <div class="kpi-card" id="kpiProduccionTotal">
+                <div class="kpi-card__header">
+                    <div class="kpi-card__icon kpi-card__icon--blue">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 2L2 22h20L12 2z" />
+                            <path d="M12 2v20" />
+                            <path d="M2 22l10-10 10 10" />
+                        </svg>
+                    </div>
+                    <span class="kpi-card__label">Producción total (hoy)</span>
+                </div>
+                <div class="kpi-card__value" data-counter="15340">0</div>
+                <div class="kpi-card__unit">toneladas</div>
+                <div class="kpi-card__trend kpi-card__trend--up-good">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                        <polyline points="23 6 13.5 15.5 8.5 10.5 1 18" />
+                    </svg>
+                    ↑ 6.2% vs. ayer
+                </div>
+            </div>
+
+            <!-- Eficiencia promedio -->
+            <div class="kpi-card" id="kpiEficienciaPromedio">
+                <div class="kpi-card__header">
+                    <div class="kpi-card__icon kpi-card__icon--blue">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="10" />
+                            <path d="M12 6a6 6 0 1 1-6 6" />
+                            <circle cx="12" cy="12" r="2" />
+                        </svg>
+                    </div>
+                    <span class="kpi-card__label">Eficiencia promedio</span>
+                </div>
+                <div class="kpi-card__value">89.4%</div>
+                <div class="kpi-card__unit" style="visibility: hidden;">%</div>
+                <div class="kpi-card__trend kpi-card__trend--up-good">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                        <polyline points="23 6 13.5 15.5 8.5 10.5 1 18" />
+                    </svg>
+                    ↑ 4.1% vs. ayer
+                </div>
+            </div>
+
+            <!-- Consumo energético / ton -->
+            <div class="kpi-card" id="kpiConsumoEnergia">
+                <div class="kpi-card__header">
+                    <div class="kpi-card__icon kpi-card__icon--green">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round">
+                            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+                        </svg>
+                    </div>
+                    <span class="kpi-card__label">Consumo energético / ton</span>
+                </div>
+                <div class="kpi-card__value" data-counter="58.1">0</div>
+                <div class="kpi-card__unit">GJ / tonelada</div>
+                <div class="kpi-card__trend kpi-card__trend--down-good">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                        <polyline points="23 18 13.5 8.5 8.5 13.5 1 6" />
+                    </svg>
+                    ↓ 2.8% vs. ayer
+                </div>
+            </div>
+
+            <!-- Tiempo de parada -->
+            <div class="kpi-card" id="kpiTiempoParada">
+                <div class="kpi-card__header">
+                    <div class="kpi-card__icon kpi-card__icon--blue">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="8" cy="8" r="4" />
+                            <circle cx="16" cy="16" r="4" />
+                            <line x1="10.83" y1="10.83" x2="13.17" y2="13.17" />
+                            <line x1="5" y1="12" x2="19" y2="12" stroke-dasharray="2 2" />
+                        </svg>
+                    </div>
+                    <span class="kpi-card__label">Tiempo de parada</span>
+                </div>
+                <div class="kpi-card__value">2.6%</div>
+                <div class="kpi-card__unit">del tiempo total</div>
+                <div class="kpi-card__trend kpi-card__trend--down-good">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                        <polyline points="23 18 13.5 8.5 8.5 13.5 1 6" />
+                    </svg>
+                    ↓ 0.7% vs. ayer
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== MIDDLE ROW (Custom Layout Grid) ========== -->
+        <section class="production-grid--mid" id="midRow">
+
+            <!-- Producción por hora (hoy) -->
+            <div class="card" id="cardProduccionHora">
+                <div class="card__title">
+                    Producción por hora (hoy)
+                </div>
+                <div class="chart-y-axis-label">Toneladas</div>
+                <div class="line-chart-container">
+                    <!-- Target lines & markers container -->
+                    <div class="line-chart-wrapper">
+                        <!-- Horizontal Grid Lines -->
+                        <div class="chart-grid-line" style="bottom: 0%;"><span class="chart-grid-val">0</span></div>
+                        <div class="chart-grid-line" style="bottom: 25%;"><span class="chart-grid-val">500</span></div>
+                        <div class="chart-grid-line" style="bottom: 50%;"><span class="chart-grid-val">1K</span></div>
+                        <div class="chart-grid-line" style="bottom: 75%;"><span class="chart-grid-val">1.5K</span></div>
+                        <div class="chart-grid-line" style="bottom: 100%;"><span class="chart-grid-val">2K</span></div>
+
+                        <!-- Line Chart SVG -->
+                        <svg class="line-chart-svg" viewBox="0 0 540 180" preserveAspectRatio="none">
+                            <defs>
+                                <linearGradient id="lineGrad" x1="0" y1="0" x2="0" y2="1">
+                                    <stop offset="0%" stop-color="#3B82F6" stop-opacity="0.15" />
+                                    <stop offset="100%" stop-color="#3B82F6" stop-opacity="0.0" />
+                                </linearGradient>
+                            </defs>
+                            <!-- Animated Line Path -->
+                            <path class="line-chart-path-bg" d="" fill="url(#lineGrad)"></path>
+                            <path class="line-chart-path" d="" fill="none" stroke="#2264B5" stroke-width="3"
+                                stroke-linecap="round" stroke-linejoin="round"></path>
+                        </svg>
+
+                        <!-- Dotted projection line for 10:00 tooltip -->
+                        <div class="tooltip-projection-line" style="left: 41.66%; height: 70.5%;"></div>
+
+                        <!-- Markers (drawn as absolute divs for custom tooltips/hovers) -->
+                        <div class="chart-marker" style="left: 0%; bottom: 50%;" data-label="00:00"
+                            data-value="1,000 ton"></div>
+                        <div class="chart-marker" style="left: 8.33%; bottom: 52%;" data-label="02:00"
+                            data-value="1,040 ton"></div>
+                        <div class="chart-marker" style="left: 16.66%; bottom: 62.5%;" data-label="04:00"
+                            data-value="1,250 ton"></div>
+                        <div class="chart-marker" style="left: 25%; bottom: 60%;" data-label="06:00"
+                            data-value="1,200 ton"></div>
+                        <div class="chart-marker" style="left: 33.33%; bottom: 58%;" data-label="08:00"
+                            data-value="1,160 ton"></div>
+                        <div class="chart-marker active" style="left: 41.66%; bottom: 70.5%;" data-label="10:00"
+                            data-value="1,410 ton">
+                            <!-- Tooltip Card at 10:00 -->
+                            <div class="chart-tooltip-box">
+                                <span class="tooltip-time">10:00</span>
+                                <span class="tooltip-value">1,410 ton</span>
+                            </div>
+                        </div>
+                        <div class="chart-marker" style="left: 50%; bottom: 60%;" data-label="12:00"
+                            data-value="1,200 ton"></div>
+                        <div class="chart-marker" style="left: 58.33%; bottom: 54%;" data-label="14:00"
+                            data-value="1,080 ton"></div>
+                        <div class="chart-marker" style="left: 66.66%; bottom: 63%;" data-label="16:00"
+                            data-value="1,260 ton"></div>
+                        <div class="chart-marker" style="left: 75%; bottom: 68.5%;" data-label="18:00"
+                            data-value="1,370 ton"></div>
+                        <div class="chart-marker" style="left: 83.33%; bottom: 60.5%;" data-label="20:00"
+                            data-value="1,210 ton"></div>
+                        <div class="chart-marker" style="left: 91.66%; bottom: 67%;" data-label="22:00"
+                            data-value="1,340 ton"></div>
+                        <div class="chart-marker" style="left: 100%; bottom: 68.5%;" data-label="24:00"
+                            data-value="1,370 ton"></div>
+                    </div>
+                </div>
+                <div class="chart-x-axis">
+                    <span>00:00</span>
+                    <span>04:00</span>
+                    <span>08:00</span>
+                    <span>12:00</span>
+                    <span>16:00</span>
+                    <span>20:00</span>
+                    <span>24:00</span>
+                </div>
+            </div>
+
+            <!-- Producción por planta (mes) -->
+            <div class="card" id="cardProduccionPlanta">
+                <div class="card__title">
+                    Producción por planta (mes)
+                </div>
+                <div class="donut-section">
+                    <div class="donut-wrapper">
+                        <!-- SVG Donut Chart -->
+                        <svg viewBox="0 0 120 120">
+                            <!-- Background circle -->
+                            <circle cx="60" cy="60" r="48" fill="none" stroke="#E2E8F0" stroke-width="14" />
+
+                            <!-- Pisco – 42% (blue) [bottom] -->
+                            <circle cx="60" cy="60" r="48" fill="none" stroke="#2264B5" stroke-width="14"
+                                stroke-dasharray="301.59" stroke-dashoffset="301.59" class="donut-segment"
+                                data-target="100" />
+
+                            <!-- Arequipa – 35% (green) [middle] -> Covers up to 58% -->
+                            <circle cx="60" cy="60" r="48" fill="none" stroke="#22C55E" stroke-width="14"
+                                stroke-dasharray="301.59" stroke-dashoffset="301.59" class="donut-segment"
+                                data-target="58" />
+
+                            <!-- Lima – 23% (yellow) [top] -> Covers up to 23% -->
+                            <circle cx="60" cy="60" r="48" fill="none" stroke="#EAB308" stroke-width="14"
+                                stroke-dasharray="301.59" stroke-dashoffset="301.59" class="donut-segment"
+                                data-target="23" />
+                        </svg>
+                        <div class="donut-center">
+                            <span class="donut-center__label"
+                                style="font-size: 0.65rem; color: var(--gray-400);">Total</span>
+                            <span class="donut-center__value"
+                                style="font-size: 1.15rem; font-weight: 800; color: var(--gray-900);">412,580</span>
+                            <span class="donut-center__label"
+                                style="font-size: 0.65rem; color: var(--gray-400);">toneladas</span>
+                        </div>
+                    </div>
+                    <div class="donut-legend">
+                        <div class="donut-legend__item">
+                            <span class="donut-legend__dot" style="background-color: #2264B5;"></span>
+                            Pisco
+                            <span class="donut-legend__pct">42%</span>
+                        </div>
+                        <div class="donut-legend__item">
+                            <span class="donut-legend__dot" style="background-color: #22C55E;"></span>
+                            Arequipa
+                            <span class="donut-legend__pct">35%</span>
+                        </div>
+                        <div class="donut-legend__item">
+                            <span class="donut-legend__dot" style="background-color: #EAB308;"></span>
+                            Lima
+                            <span class="donut-legend__pct">23%</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sistemas conectados -->
+            <div class="card" id="cardSistemasConectados">
+                <div class="card__title">
+                    Sistemas conectados
+                </div>
+                <div class="systems-list">
+                    <!-- SILAMSAP -->
+                    <div class="system-item">
+                        <div class="system-item__left">
+                            <div class="system-item__icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round">
+                                    <ellipse cx="12" cy="5" rx="9" ry="3" />
+                                    <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5" />
+                                    <path d="M3 12c0 1.66 4 3 9 3s9-1.34 9-3" />
+                                </svg>
+                            </div>
+                            <span class="system-item__name">SILAMSAP</span>
+                        </div>
+                        <span class="system-item__status badge-status--green">Conectado</span>
+                    </div>
+
+                    <!-- SAP -->
+                    <div class="system-item">
+                        <div class="system-item__left">
+                            <div class="system-item__icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
+                                    <path d="M9 17v-5c0-1.1.9-2 2-2h2a2 2 0 0 1 2 2v5" />
+                                </svg>
+                            </div>
+                            <span class="system-item__name">SAP</span>
+                        </div>
+                        <span class="system-item__status badge-status--green">Conectado</span>
+                    </div>
+
+                    <!-- IoT Sensores -->
+                    <div class="system-item">
+                        <div class="system-item__left">
+                            <div class="system-item__icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M5 12.55a11 11 0 0 1 14.08 0" />
+                                    <path d="M1.42 9a16 16 0 0 1 21.16 0" />
+                                    <circle cx="12" cy="20" r="2" />
+                                </svg>
+                            </div>
+                            <span class="system-item__name">IoT Sensores</span>
+                        </div>
+                        <span class="system-item__status badge-status--green">Conectado</span>
+                    </div>
+
+                    <!-- Historiadores -->
+                    <div class="system-item">
+                        <div class="system-item__left">
+                            <div class="system-item__icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="2" y="2" width="20" height="8" rx="2" ry="2" />
+                                    <rect x="2" y="14" width="20" height="8" rx="2" ry="2" />
+                                    <line x1="6" y1="6" x2="6.01" y2="6" />
+                                    <line x1="6" y1="18" x2="6.01" y2="18" />
+                                </svg>
+                            </div>
+                            <span class="system-item__name">Historiadores</span>
+                        </div>
+                        <span class="system-item__status badge-status--green">Conectado</span>
+                    </div>
+                </div>
+                <a href="#" class="card__link" id="linkSistemas">
+                    Ver todos los sistemas
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round" style="width:14px;height:14px;">
+                        <line x1="5" y1="12" x2="19" y2="12" />
+                        <polyline points="12 5 19 12 12 19" />
+                    </svg>
+                </a>
+            </div>
+
+        </section>
+
+        <!-- ========== BOTTOM ROW (Custom Layout Grid) ========== -->
+        <section class="production-grid--bottom" id="bottomRow">
+
+            <!-- Rendimiento por línea -->
+            <div class="card" id="cardRendimientoLinea">
+                <div class="card__title">
+                    Rendimiento por línea
+                </div>
+                <div class="table-container">
+                    <table class="performance-table">
+                        <thead>
+                            <tr>
+                                <th>Línea</th>
+                                <th>Planta</th>
+                                <th>Producción (t)</th>
+                                <th>Eficiencia</th>
+                                <th>Estado</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="text-bold">Línea 1</td>
+                                <td>Acería</td>
+                                <td>5,130</td>
+                                <td class="text-semibold">92%</td>
+                                <td>
+                                    <span class="status-indicator">
+                                        <span class="status-dot status-dot--green"></span>
+                                        Óptimo
+                                    </span>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="text-bold">Línea 2</td>
+                                <td>Laminación Pisco</td>
+                                <td>4,280</td>
+                                <td class="text-semibold">88%</td>
+                                <td>
+                                    <span class="status-indicator">
+                                        <span class="status-dot status-dot--yellow"></span>
+                                        Bueno
+                                    </span>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="text-bold">Línea 3</td>
+                                <td>Planta Pisco</td>
+                                <td>3,700</td>
+                                <td class="text-semibold">85%</td>
+                                <td>
+                                    <span class="status-indicator">
+                                        <span class="status-dot status-dot--orange"></span>
+                                        En riesgo
+                                    </span>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="text-bold">Línea 4</td>
+                                <td>Mantenimiento</td>
+                                <td>2,160</td>
+                                <td class="text-semibold">76%</td>
+                                <td>
+                                    <span class="status-indicator">
+                                        <span class="status-dot status-dot--red"></span>
+                                        Crítico
+                                    </span>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Consumo energético por tonelada (GJ/t) -->
+            <div class="card" id="cardConsumoEnergiaGrafico">
+                <div class="card__title">
+                    Consumo energético por tonelada (GJ/t)
+                </div>
+                <div class="bar-chart-container">
+                    <div class="bar-chart-y-axis">
+                        <span>80</span>
+                        <span>60</span>
+                        <span>40</span>
+                        <span>20</span>
+                        <span>0</span>
+                    </div>
+                    <div class="bar-chart-bars-container">
+                        <!-- Background Grid Lines -->
+                        <div class="bar-chart-grid-line" style="bottom: 0%;"></div>
+                        <div class="bar-chart-grid-line" style="bottom: 25%;"></div>
+                        <div class="bar-chart-grid-line" style="bottom: 50%;"></div>
+                        <div class="bar-chart-grid-line" style="bottom: 75%;"></div>
+                        <div class="bar-chart-grid-line" style="bottom: 100%;"></div>
+
+                        <!-- Columns / Bars -->
+                        <div class="bar-column">
+                            <div class="bar-fill-wrapper">
+                                <div class="bar-fill" data-height="75" style="height: 0%; background-color: #2264B5;">
+                                </div>
+                            </div>
+                            <span class="bar-label">16 may.</span>
+                        </div>
+                        <div class="bar-column">
+                            <div class="bar-fill-wrapper">
+                                <div class="bar-fill" data-height="75" style="height: 0%; background-color: #2264B5;">
+                                </div>
+                            </div>
+                            <span class="bar-label">17 may.</span>
+                        </div>
+                        <div class="bar-column">
+                            <div class="bar-fill-wrapper">
+                                <div class="bar-fill" data-height="73.7" style="height: 0%; background-color: #2264B5;">
+                                </div>
+                            </div>
+                            <span class="bar-label">18 may.</span>
+                        </div>
+                        <div class="bar-column">
+                            <div class="bar-fill-wrapper">
+                                <div class="bar-fill" data-height="76.2" style="height: 0%; background-color: #2264B5;">
+                                </div>
+                            </div>
+                            <span class="bar-label">19 may.</span>
+                        </div>
+                        <div class="bar-column">
+                            <div class="bar-fill-wrapper">
+                                <div class="bar-fill" data-height="71.2" style="height: 0%; background-color: #2264B5;">
+                                </div>
+                            </div>
+                            <span class="bar-label">21 may.</span>
+                        </div>
+                        <div class="bar-column">
+                            <div class="bar-fill-wrapper">
+                                <!-- Top Label for the highlighted last bar -->
+                                <div class="bar-value-label">58.1</div>
+                                <div class="bar-fill" data-height="72.6" style="height: 0%; background-color: #2264B5;">
+                                </div>
+                            </div>
+                            <span class="bar-label text-bold">22 may.</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="js/produccion.js"></script>
+</body>
+
+</html>

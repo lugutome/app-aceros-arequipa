@@ -1,0 +1,425 @@
+/* ============================================
+   Aceros Arequipa – CSS de Pantalla Seguridad
+   ============================================ */
+
+/* ---------- Grids ---------- */
+.kpi-row--5cols {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 14px;
+    margin-bottom: 20px;
+}
+
+.security-grid--mid {
+    display: grid;
+    grid-template-columns: 1.8fr 1fr;
+    gap: 14px;
+    margin-bottom: 20px;
+}
+
+.security-grid--bottom {
+    display: grid;
+    grid-template-columns: 1fr 1.3fr 1.3fr 1fr;
+    gap: 14px;
+    margin-bottom: 20px;
+}
+
+/* ---------- Blueprint Risk Map ---------- */
+.map-layout-container {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.map-blueprint-wrapper {
+    position: relative;
+    height: 220px;
+    width: 100%;
+    background-color: var(--white);
+    border: 1px solid var(--gray-200);
+    border-radius: 8px;
+    overflow: hidden;
+    background-image: url('../img/plano.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.blueprint-svg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+}
+
+/* Heat zones using radial gradients + filter blur */
+.heat-zone {
+    position: absolute;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    mix-blend-mode: multiply;
+    filter: blur(12px);
+    opacity: 0.35;
+    z-index: 2;
+}
+
+.heat-zone--red {
+    width: 90px;
+    height: 90px;
+    background: radial-gradient(circle, var(--red-500) 100%, transparent 90%);
+}
+
+.heat-zone--orange {
+    width: 80px;
+    height: 80px;
+    background: radial-gradient(circle, var(--orange-500) 100%, transparent 90%);
+}
+
+.heat-zone--yellow {
+    width: 70px;
+    height: 70px;
+    background: radial-gradient(circle, var(--yellow-500) 100%, transparent 90%);
+}
+
+.heat-zone--green {
+    width: 60px;
+    height: 60px;
+    background: radial-gradient(circle, var(--green-500) 100%, transparent 90%);
+}
+
+/* Map Markers */
+.map-marker-icon {
+    position: absolute;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transform: translate(-50%, -50%);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
+    z-index: 6;
+    color: var(--white);
+    cursor: pointer;
+    transition: transform var(--transition);
+}
+
+.map-marker-icon:hover {
+    transform: translate(-50%, -50%) scale(1.2);
+}
+
+.map-marker-icon svg {
+    width: 12px;
+    height: 12px;
+}
+
+.marker--alert {
+    background-color: var(--red-500);
+    animation: pulseAlert 2s infinite;
+}
+
+.marker--normal {
+    background-color: var(--blue-500);
+}
+
+@keyframes pulseAlert {
+    0% {
+        box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.6);
+    }
+
+    70% {
+        box-shadow: 0 0 0 8px rgba(239, 68, 68, 0);
+    }
+
+    100% {
+        box-shadow: 0 0 0 0 rgba(239, 68, 68, 0);
+    }
+}
+
+.map-legend {
+    display: flex;
+    gap: 14px;
+    justify-content: center;
+    font-size: 0.72rem;
+    padding-top: 8px;
+    border-top: 1px solid var(--gray-100);
+}
+
+.map-legend__item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--gray-600);
+}
+
+.legend-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+/* ---------- AI Camera Detections ---------- */
+.detections-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.detection-item {
+    display: flex;
+    gap: 12px;
+    border-bottom: 1px solid var(--gray-100);
+    padding-bottom: 10px;
+    align-items: center;
+}
+
+.detection-item:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.detection-thumb {
+    width: 76px;
+    height: 54px;
+    border-radius: 6px;
+    position: relative;
+    overflow: hidden;
+    border: 1px solid var(--gray-200);
+    flex-shrink: 0;
+}
+
+/* Simulated video feeds using CSS grids/colors */
+.thumb-casco {
+    background: url('../img/casco.jpg');
+    background-size: cover;
+    background-position: center;
+}
+
+.thumb-guantes {
+    background: url('../img/guantes.jpg');
+    background-size: cover;
+    background-position: center;
+}
+
+.thumb-zona {
+    background: url('../img/zona.jpg');
+    background-size: cover;
+    background-position: center;
+}
+
+.thumb-bounding-box {
+    position: absolute;
+    border: 1.5px solid;
+    pointer-events: none;
+}
+
+.bounding-box--red {
+    border-color: var(--red-500);
+    background-color: rgba(239, 68, 68, 0.12);
+}
+
+.bounding-box--yellow {
+    border-color: var(--yellow-500);
+    background-color: rgba(234, 179, 8, 0.12);
+}
+
+.camera-badge {
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    background-color: rgba(15, 23, 42, 0.8);
+    color: var(--white);
+    font-size: 0.55rem;
+    font-weight: 700;
+    padding: 1px 4px;
+    border-radius: 3px;
+}
+
+.detection-info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.detection-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.detection-title {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--gray-800);
+}
+
+.detection-title.text-danger {
+    color: var(--red-500);
+}
+
+.detection-time {
+    font-size: 0.7rem;
+    color: var(--gray-400);
+    font-weight: 500;
+}
+
+.detection-desc {
+    font-size: 0.75rem;
+    color: var(--gray-500);
+    margin: 0;
+}
+
+/* ---------- Active Security Alerts ---------- */
+.active-alerts-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 4px;
+}
+
+.active-alert-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 10px;
+    border-radius: 8px;
+    border: 1px solid var(--gray-100);
+}
+
+.active-alert-icon {
+    width: 28px;
+    height: 28px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.active-alert-icon svg {
+    width: 15px;
+    height: 15px;
+}
+
+.active-alert-icon--red {
+    background-color: var(--red-100);
+    color: var(--red-500);
+}
+
+.active-alert-icon--orange {
+    background-color: var(--orange-100);
+    color: var(--orange-500);
+}
+
+.active-alert-icon--yellow {
+    background-color: var(--yellow-100);
+    color: var(--yellow-500);
+}
+
+.active-alert-icon--green {
+    background-color: var(--green-100);
+    color: var(--green-500);
+}
+
+.active-alert-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.active-alert-count {
+    font-size: 1.1rem;
+    font-weight: 800;
+    line-height: 1;
+}
+
+.active-alert-label {
+    font-size: 0.65rem;
+    color: var(--gray-400);
+    font-weight: 500;
+    margin-top: 2px;
+}
+
+.text-red {
+    color: var(--red-500);
+}
+
+.text-orange {
+    color: var(--orange-500);
+}
+
+.text-yellow {
+    color: var(--yellow-500);
+}
+
+.text-green {
+    color: var(--green-500);
+}
+
+/* ---------- Donut Layout Override ---------- */
+#cardTiposIncidentes .donut-section {
+    padding: 10px 0;
+}
+
+/* ---------- Alert Banner (Bottom) ---------- */
+.security-alert-banner {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background-color: var(--blue-50);
+    border: 1px solid var(--blue-100);
+    border-radius: var(--radius);
+    padding: 12px 16px;
+    margin-top: 20px;
+}
+
+.alert-banner-icon {
+    width: 18px;
+    height: 18px;
+    color: var(--blue-600);
+    flex-shrink: 0;
+}
+
+.alert-banner-text {
+    font-size: 0.8rem;
+    color: var(--blue-700);
+    font-weight: 500;
+    margin: 0;
+}
+
+/* ---------- Responsive Breakpoints ---------- */
+@media (max-width: 1280px) {
+    .kpi-row--5cols {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .security-grid--mid {
+        grid-template-columns: 1fr;
+    }
+
+    .security-grid--bottom {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 1024px) {
+    .security-grid--bottom {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .kpi-row--5cols {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 480px) {
+    .kpi-row--5cols {
+        grid-template-columns: 1fr;
+    }
+}

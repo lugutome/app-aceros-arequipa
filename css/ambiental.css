@@ -1,0 +1,300 @@
+/* ============================================
+   Aceros Arequipa – CSS de Pantalla Ambiental
+   ============================================ */
+
+/* ---------- Grids ---------- */
+.kpi-row--5cols {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 14px;
+    margin-bottom: 20px;
+}
+
+.environmental-grid--mid {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1.1fr;
+    gap: 14px;
+    margin-bottom: 20px;
+}
+
+.environmental-grid--bottom {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 14px;
+    margin-bottom: 20px;
+}
+
+/* ---------- Carbon Line Chart (Huella de Carbono) ---------- */
+.chart-y-axis-label {
+    font-size: 0.72rem;
+    color: var(--gray-400);
+    margin-bottom: 8px;
+}
+
+.line-chart-container {
+    padding-left: 28px;
+    margin-top: 10px;
+}
+
+.line-chart-wrapper {
+    position: relative;
+    height: 140px;
+    width: 100%;
+}
+
+.chart-grid-line {
+    position: absolute;
+    left: 0;
+    right: 0;
+    border-top: 1px dashed var(--gray-200);
+    width: 100%;
+}
+
+.chart-grid-val {
+    position: absolute;
+    left: -28px;
+    transform: translateY(-50%);
+    font-size: 0.7rem;
+    color: var(--gray-400);
+    width: 24px;
+    text-align: right;
+}
+
+.line-chart-svg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 2;
+    overflow: visible;
+}
+
+.chart-x-axis {
+    display: flex;
+    justify-content: space-between;
+    padding-top: 8px;
+    color: var(--gray-400);
+    font-size: 0.72rem;
+}
+
+.legend-row {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    margin-top: 14px;
+    font-size: 0.75rem;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--gray-600);
+}
+
+.legend-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+.legend-line-dashed {
+    width: 14px;
+    height: 0;
+    display: inline-block;
+}
+
+/* ---------- Map Bubbles (Emisiones por planta) ---------- */
+.map-container {
+    position: relative;
+}
+
+.map-bubble {
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    border: 2px solid var(--white);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.12);
+    transform: translate(-50%, -50%);
+    text-align: center;
+    z-index: 5;
+    transition: transform var(--transition);
+    cursor: pointer;
+}
+
+.map-bubble:hover {
+    transform: translate(-50%, -50%) scale(1.1);
+}
+
+.bubble--green {
+    width: 48px;
+    height: 48px;
+    background-color: var(--green-100);
+    color: var(--green-500);
+}
+
+.bubble--red {
+    width: 58px;
+    height: 58px;
+    background-color: var(--red-100);
+    color: var(--red-500);
+}
+
+.bubble--orange {
+    width: 52px;
+    height: 52px;
+    background-color: var(--orange-100);
+    color: var(--orange-500);
+}
+
+.bubble-title {
+    font-size: 0.55rem;
+    font-weight: 700;
+    letter-spacing: 0.2px;
+}
+
+.bubble-value {
+    font-size: 0.8rem;
+    font-weight: 800;
+    line-height: 1;
+    margin-top: 2px;
+}
+
+.map-zoom {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    z-index: 10;
+}
+
+.map-zoom button {
+    width: 24px;
+    height: 24px;
+    background-color: var(--white);
+    border: 1px solid var(--gray-200);
+    font-weight: 700;
+    color: var(--gray-600);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.85rem;
+}
+
+.map-zoom button:first-child { border-radius: 4px 4px 0 0; }
+.map-zoom button:last-child  { border-radius: 0 0 4px 4px; }
+.map-zoom button:hover { background-color: var(--gray-50); }
+
+/* ---------- Prediction Card Header ---------- */
+.prediction-header {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    border-bottom: 1px solid var(--gray-100);
+    padding-bottom: 8px;
+    margin-bottom: 10px;
+}
+
+.pred-label {
+    font-size: 0.72rem;
+    color: var(--gray-400);
+    font-weight: 500;
+}
+
+.pred-value {
+    font-size: 1.4rem;
+    font-weight: 800;
+    color: var(--blue-600);
+}
+
+.pred-sub {
+    font-size: 0.75rem;
+    color: var(--gray-400);
+    font-weight: 500;
+}
+
+/* ---------- Metas 2030 ---------- */
+.metas-columns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.metas-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+/* ---------- Iniciativas Activas ---------- */
+.iniciativas-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 8px 0;
+    padding-left: 0;
+}
+
+.iniciativas-list li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.82rem;
+    color: var(--gray-700);
+    font-weight: 500;
+}
+
+.iniciativas-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background-color: var(--green-500);
+    flex-shrink: 0;
+}
+
+/* ---------- Responsive Breakpoints ---------- */
+@media (max-width: 1280px) {
+    .kpi-row--5cols {
+        grid-template-columns: repeat(3, 1fr);
+    }
+    .environmental-grid--mid {
+        grid-template-columns: 1fr 1fr;
+    }
+    #cardPrediccionEmisiones {
+        grid-column: span 2;
+    }
+}
+
+@media (max-width: 1024px) {
+    .environmental-grid--mid {
+        grid-template-columns: 1fr;
+    }
+    #cardPrediccionEmisiones {
+        grid-column: span 1;
+    }
+    .environmental-grid--bottom {
+        grid-template-columns: 1fr;
+    }
+    .metas-columns {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .kpi-row--5cols {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 480px) {
+    .kpi-row--5cols {
+        grid-template-columns: 1fr;
+    }
+}

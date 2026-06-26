@@ -1,0 +1,406 @@
+/* ============================================
+   Aceros Arequipa – CSS de Pantalla Alertas
+   ============================================ */
+
+/* ---------- Sidebar Badge ---------- */
+.sidebar-nav-badge {
+    background-color: var(--red-500);
+    color: var(--white);
+    font-size: 0.65rem;
+    font-weight: 700;
+    padding: 2px 6px;
+    border-radius: 10px;
+    margin-left: auto;
+}
+
+/* ---------- Grid Layouts ---------- */
+.kpi-row--4cols {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+}
+
+/* ---------- Filters Bar ---------- */
+.alert-filters-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+}
+
+.filters-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.filters-right {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+
+/* Severity buttons */
+.filter-btn {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background-color: var(--white);
+    border: 1px solid var(--gray-200);
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--gray-600);
+    transition: var(--transition);
+}
+
+.filter-btn:hover {
+    background-color: var(--gray-50);
+    color: var(--gray-800);
+}
+
+.filter-btn svg {
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
+}
+
+.icon-btn--red    { color: var(--red-500); }
+.icon-btn--orange { color: var(--orange-500); }
+.icon-btn--yellow { color: var(--yellow-500); }
+.icon-btn--green  { color: var(--green-500); }
+
+.filter-badge {
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 2px 6px;
+    border-radius: 6px;
+    background-color: var(--gray-100);
+    color: var(--gray-600);
+    margin-left: 2px;
+}
+
+.badge--red    { background-color: var(--red-100);    color: var(--red-500); }
+.badge--orange { background-color: var(--orange-100); color: var(--orange-500); }
+.badge--yellow { background-color: var(--yellow-100); color: var(--yellow-500); }
+.badge--green  { background-color: var(--green-100);  color: var(--green-500); }
+
+/* Active Severity Button */
+.filter-btn--active {
+    background-color: var(--blue-600) !important;
+    color: var(--white) !important;
+    border-color: var(--blue-600) !important;
+}
+
+.filter-btn--active svg {
+    color: var(--white) !important;
+}
+
+.filter-btn--active .filter-badge {
+    background-color: rgba(255, 255, 255, 0.2) !important;
+    color: var(--white) !important;
+}
+
+/* Time scale toggles */
+.toggle-group {
+    display: flex;
+    background-color: var(--gray-200);
+    padding: 2px;
+    border-radius: 8px;
+}
+
+.toggle-btn {
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--gray-600);
+    transition: var(--transition);
+}
+
+.toggle-btn:hover {
+    color: var(--gray-800);
+}
+
+.toggle-btn--active {
+    background-color: var(--white);
+    color: var(--blue-600);
+    box-shadow: var(--shadow-card);
+}
+
+/* Dropdown */
+.dropdown-btn {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background-color: var(--white);
+    border: 1px solid var(--gray-200);
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--gray-700);
+    transition: var(--transition);
+}
+
+.dropdown-btn:hover {
+    background-color: var(--gray-50);
+}
+
+.dropdown-btn svg {
+    width: 14px;
+    height: 14px;
+    color: var(--gray-400);
+}
+
+/* ---------- Alerts Table ---------- */
+.alerts-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.alerts-table th {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    color: var(--gray-400);
+    font-weight: 600;
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--gray-200);
+}
+
+.alerts-table td {
+    padding: 14px 16px;
+    font-size: 0.82rem;
+    color: var(--gray-700);
+    border-bottom: 1px solid var(--gray-100);
+}
+
+.alerts-table tbody tr {
+    transition: background-color var(--transition);
+}
+
+.alerts-table tbody tr:hover {
+    background-color: var(--gray-50);
+}
+
+.category-indicator {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 600;
+    color: var(--gray-800);
+}
+
+.category-icon {
+    width: 24px;
+    height: 24px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.category-icon svg {
+    width: 13px;
+    height: 13px;
+}
+
+.icon--green  { background-color: var(--green-100);  color: var(--green-500); }
+.icon--yellow { background-color: var(--yellow-100); color: var(--yellow-500); }
+.icon--red    { background-color: var(--red-100);    color: var(--red-500); }
+.icon--blue   { background-color: var(--blue-100);   color: var(--blue-600); }
+
+/* Badges */
+.badge-severity {
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 4px 8px;
+    border-radius: 6px;
+    display: inline-block;
+}
+
+.badge-severity--critica { background-color: var(--red-100);    color: var(--red-500); }
+.badge-severity--alta     { background-color: var(--orange-100); color: var(--orange-500); }
+.badge-severity--media    { background-color: var(--yellow-100); color: var(--yellow-500); }
+
+.badge-status {
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 4px 8px;
+    border-radius: 6px;
+    display: inline-block;
+}
+
+.badge-status--green { background-color: var(--green-100); color: var(--green-500); }
+.badge-status--blue  { background-color: var(--blue-50);   color: var(--blue-600); }
+
+/* Actions */
+.action-buttons {
+    display: flex;
+    gap: 6px;
+}
+
+.action-buttons button {
+    width: 28px;
+    height: 28px;
+    border-radius: 6px;
+    border: 1px solid var(--gray-200);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--gray-400);
+    transition: var(--transition);
+}
+
+.action-buttons button:hover {
+    background-color: var(--gray-100);
+    color: var(--gray-700);
+    border-color: var(--gray-300);
+}
+
+.action-buttons button svg {
+    width: 14px;
+    height: 14px;
+}
+
+.text-small {
+    font-size: 0.75rem !important;
+}
+
+/* ---------- Action Button at Bottom ---------- */
+.primary-action-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background-color: var(--blue-600);
+    color: var(--white);
+    font-size: 0.8rem;
+    font-weight: 700;
+    padding: 10px 20px;
+    border-radius: 8px;
+    transition: var(--transition);
+}
+
+.primary-action-btn:hover {
+    background-color: var(--blue-700);
+    box-shadow: var(--shadow-card-hover);
+    transform: translateY(-1px);
+}
+
+/* ---------- Severity Summaries (Bottom Cards) ---------- */
+.alert-summary-card {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background-color: var(--white);
+    border: 1px solid var(--gray-200);
+    border-radius: var(--radius);
+    padding: 16px;
+    box-shadow: var(--shadow-card);
+    transition: var(--transition);
+}
+
+.alert-summary-card:hover {
+    box-shadow: var(--shadow-card-hover);
+    transform: translateY(-2px);
+}
+
+.summary-icon-wrapper {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--white);
+    flex-shrink: 0;
+}
+
+.summary-icon-wrapper svg {
+    width: 18px;
+    height: 18px;
+}
+
+.icon-bg--red    { background-color: var(--red-500); }
+.icon-bg--orange { background-color: var(--orange-500); }
+.icon-bg--yellow { background-color: var(--yellow-500); }
+.icon-bg--green  { background-color: var(--green-500); }
+
+.summary-content {
+    display: flex;
+    flex-direction: column;
+}
+
+.summary-number {
+    font-size: 1.4rem;
+    font-weight: 800;
+    line-height: 1;
+}
+
+.summary-title {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--gray-800);
+    margin-top: 4px;
+}
+
+.summary-sub {
+    font-size: 0.65rem;
+    color: var(--gray-400);
+    font-weight: 500;
+    margin-top: 1px;
+}
+
+/* ---------- Responsive Breakpoints ---------- */
+@media (max-width: 1280px) {
+    .kpi-row--4cols {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 14px;
+    }
+}
+
+@media (max-width: 1024px) {
+    .alert-filters-bar {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    .filters-right {
+        width: 100%;
+        justify-content: space-between;
+    }
+}
+
+@media (max-width: 768px) {
+    .filters-left {
+        gap: 4px;
+    }
+    .filter-btn {
+        padding: 6px 8px;
+        font-size: 0.72rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .kpi-row--4cols {
+        grid-template-columns: 1fr;
+    }
+    .filters-right {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+    }
+    .toggle-group {
+        justify-content: center;
+    }
+    .dropdown-filter button {
+        width: 100%;
+        justify-content: space-between;
+    }
+}

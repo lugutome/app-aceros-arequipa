@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="EcoSteel Data Hub - Centro de Seguridad Laboral IA de Aceros Arequipa. Detecciones en tiempo real mediante visión artificial, mapa de riesgos y sensores IoT.">
+    <title>Aceros Arequipa | Centro de Seguridad Laboral IA</title>
+    <link rel="icon" type="image/jpeg" href="img/logo-aceros-arequipa.jpg">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/seguridad.css">
+</head>
+
+<body>
+
+    <!-- ==================== TOP BAR ==================== -->
+    <header class="topbar" id="topbar">
+        <span class="topbar__badge">4</span>
+        <span class="topbar__title">Centro de Seguridad Laboral IA</span>
+    </header>
+
+    <!-- ==================== SIDEBAR ==================== -->
+    <aside class="sidebar" id="sidebar">
+        <!-- Logo -->
+        <div class="sidebar__logo">
+            <img src="img/logo-aceros-arequipa.jpg" alt="Aceros Arequipa">
+        </div>
+
+        <!-- Navigation -->
+        <nav class="sidebar__nav">
+            <!-- Inicio -->
+            <a class="sidebar__nav-item" href="dashboard.html" id="navInicio">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+                    <polyline points="9 22 9 12 15 12 15 22" />
+                </svg>
+                Inicio
+            </a>
+            <!-- Producción -->
+            <a class="sidebar__nav-item" href="produccion.html" id="navProduccion">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <path d="M2 20h20" />
+                    <path d="M5 20V8l5 4V4l5 4V2l5 4v14" />
+                </svg>
+                Producción
+            </a>
+            <!-- Ambiental -->
+            <a class="sidebar__nav-item" href="ambiental.html" id="navAmbiental">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <path d="M17 8C17 5.24 14.76 3 12 3S7 5.24 7 8c0 3.53 5 9 5 9s5-5.47 5-9z" />
+                    <path d="M12 17v4" />
+                    <path d="M8 21h8" />
+                    <circle cx="12" cy="8" r="2" />
+                </svg>
+                Ambiental
+            </a>
+            <!-- Seguridad Laboral -->
+            <a class="sidebar__nav-item active" href="seguridad.html" id="navSeguridad">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                </svg>
+                Seguridad Laboral
+            </a>
+            <!-- Alertas -->
+            <a class="sidebar__nav-item" href="alertas.html" id="navAlertas">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
+                    <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+                </svg>
+                Alertas
+            </a>
+            <!-- Reportes -->
+            <a class="sidebar__nav-item" href="reportes.html" id="navReportes">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                    <polyline points="14 2 14 8 20 8" />
+                    <line x1="16" y1="13" x2="8" y2="13" />
+                    <line x1="16" y1="17" x2="8" y2="17" />
+                    <polyline points="10 9 9 9 8 9" />
+                </svg>
+                Reportes
+            </a>
+            <!-- Salir -->
+            <a class="sidebar__nav-item" href="index.html" id="navSalir">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+                    <polyline points="16 17 21 12 16 7" />
+                    <line x1="21" y1="12" x2="9" y2="12" />
+                </svg>
+                Salir
+            </a>
+        </nav>
+
+        <!-- User -->
+        <div class="sidebar__user" id="sidebarUser">
+            <div class="sidebar__avatar">JM</div>
+            <div class="sidebar__user-info">
+                <div class="sidebar__user-name">José Martínez</div>
+                <div class="sidebar__user-role">Gerente General</div>
+            </div>
+            <svg class="sidebar__user-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6 9 12 15 18 9" />
+            </svg>
+        </div>
+    </aside>
+
+    <!-- ==================== MAIN CONTENT ==================== -->
+    <main class="main" id="mainContent">
+
+        <!-- Header -->
+        <div class="main__header">
+            <div class="main__header-left">
+                <h1>EcoSteel Data Hub</h1>
+                <p>Gestión de seguridad laboral con IA</p>
+            </div>
+            <div class="main__header-right">
+                <!-- Date -->
+                <div class="header-meta" id="headerDate">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+                        <line x1="16" y1="2" x2="16" y2="6" />
+                        <line x1="8" y1="2" x2="8" y2="6" />
+                        <line x1="3" y1="10" x2="21" y2="10" />
+                    </svg>
+                    22 may. 2025 08:30
+                </div>
+                <!-- Filters -->
+                <button class="header-btn" id="btnFilters">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3" />
+                    </svg>
+                    Filtros
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round" style="width:12px;height:12px;">
+                        <polyline points="6 9 12 15 18 9" />
+                    </svg>
+                </button>
+                <!-- Help -->
+                <button class="header-icon-btn" id="btnHelp" aria-label="Ayuda">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10" />
+                        <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
+                        <line x1="12" y1="17" x2="12.01" y2="17" />
+                    </svg>
+                </button>
+                <!-- Notifications -->
+                <button class="header-icon-btn" id="btnNotifications" aria-label="Notificaciones">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
+                        <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+                    </svg>
+                    <span class="notification-badge">6</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- ========== KPI CARDS ROW (5 Columns) ========== -->
+        <section class="kpi-row kpi-row--5cols" id="kpiRow">
+
+            <!-- Incidentes (mes) -->
+            <div class="kpi-card" id="kpiIncidentes">
+                <div class="kpi-card__header">
+                    <div class="kpi-card__icon kpi-card__icon--red">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round">
+                            <path
+                                d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+                            <line x1="12" y1="9" x2="12" y2="13" />
+                            <line x1="12" y1="17" x2="12.01" y2="17" />
+                        </svg>
+                    </div>
+                    <span class="kpi-card__label">Incidentes (mes)</span>
+                </div>
+                <div class="kpi-card__value" data-counter="18">0</div>
+                <div class="kpi-card__unit">incidentes</div>
+                <div class="kpi-card__trend kpi-card__trend--up-bad">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                        <polyline points="23 6 13.5 15.5 8.5 10.5 1 18" />
+                    </svg>
+                    ↑ 36% vs. mes anterior
+                </div>
+            </div>
+
+            <!-- Alertas preventivas (hoy) -->
+            <div class="kpi-card" id="kpiAlertasPreventivas">
+                <div class="kpi-card__header">
+                    <div class="kpi-card__icon kpi-card__icon--yellow">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
+                            <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+                        </svg>
+                    </div>
+                    <span class="kpi-card__label">Alertas preventivas (hoy)</span>
+                </div>
+                <div class="kpi-card__value" data-counter="123">0</div>
+                <div class="kpi-card__unit">alertas</div>
+                <div class="kpi-card__trend kpi-card__trend--up-bad">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                        <polyline points="23 6 13.5 15.5 8.5 10.5 1 18" />
+                    </svg>
+                    ↑ 15.3% vs. ayer
+                </div>
+            </div>
+
+            <!-- Personal en planta -->
+            <div class="kpi-card" id="kpiPersonalPlanta">
+                <div class="kpi-card__header">
+                    <div class="kpi-card__icon kpi-card__icon--blue">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                            <circle cx="9" cy="7" r="4" />
+                            <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+                            <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                        </svg>
+                    </div>
+                    <span class="kpi-card__label">Personal en planta</span>
+                </div>
+                <div class="kpi-card__value" data-counter="1248">0</div>
+                <div class="kpi-card__unit">personas</div>
+                <div class="kpi-card__trend" style="color: var(--gray-400);">
+                    Estable hoy
+                </div>
+            </div>
+
+            <!-- Días sin accidentes -->
+            <div class="kpi-card" id="kpiDiasSinAccidentes">
+                <div class="kpi-card__header">
+                    <div class="kpi-card__icon kpi-card__icon--green">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+                            <line x1="16" y1="2" x2="16" y2="6" />
+                            <line x1="8" y1="2" x2="8" y2="6" />
+                            <line x1="3" y1="10" x2="21" y2="10" />
+                            <path d="M8 14h8" />
+                            <path d="M12 11v6" />
+                        </svg>
+                    </div>
+                    <span class="kpi-card__label">Días sin accidentes</span>
+                </div>
+                <div class="kpi-card__value" data-counter="14">0</div>
+                <div class="kpi-card__unit">días</div>
+                <div class="kpi-card__trend kpi-card__trend--up-good">
+                    Récord: 45 días
+                </div>
+            </div>
+
+            <!-- IA Predictiva (prob. 24h) -->
+            <div class="kpi-card" id="kpiIAPredictiva">
+                <div class="kpi-card__header">
+                    <div class="kpi-card__icon kpi-card__icon--yellow">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z" />
+                            <circle cx="12" cy="12" r="3" />
+                        </svg>
+                    </div>
+                    <span class="kpi-card__label">IA Predictiva (prob. 24h)</span>
+                </div>
+                <div class="kpi-card__value">23%</div>
+                <div class="kpi-card__unit">Riesgo medio</div>
+                <div class="kpi-card__trend" style="color: var(--yellow-500); font-weight:600;">
+                    Alerta preventiva
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== MIDDLE ROW ========== -->
+        <section class="security-grid--mid" id="midRow">
+
+            <!-- Mapa de riesgos -->
+            <div class="card" id="cardMapaRiesgos">
+                <div class="card__title">
+                    Mapa de riesgos en planta Pisco (vista de planta)
+                </div>
+                <div class="map-layout-container">
+                    <div class="map-blueprint-wrapper">
+                        <!-- SVG Blueprint Scheme -->
+                        <svg class="blueprint-svg" viewBox="0 0 500 240">
+                            <!-- Background walls layout -->
+                            <rect x="10" y="10" width="480" height="220" fill="none" stroke="#E2E8F0" stroke-width="2"
+                                stroke-dasharray="2 2" />
+                            <!-- Room divisions -->
+                            <line x1="120" y1="10" x2="120" y2="230" stroke="#CBD5E1" stroke-width="1.5" />
+                            <line x1="260" y1="10" x2="260" y2="230" stroke="#CBD5E1" stroke-width="1.5" />
+                            <line x1="390" y1="10" x2="390" y2="230" stroke="#CBD5E1" stroke-width="1.5" />
+                            <line x1="10" y1="120" x2="490" y2="120" stroke="#CBD5E1" stroke-width="1" />
+
+                            <!-- Labels of zones in schematic -->
+                            <text x="65" y="30" fill="#94A3B8" font-size="9" font-weight="700"
+                                text-anchor="middle">ACERÍA</text>
+                            <text x="190" y="30" fill="#94A3B8" font-size="9" font-weight="700"
+                                text-anchor="middle">LAMINACIÓN</text>
+                            <text x="325" y="30" fill="#94A3B8" font-size="9" font-weight="700"
+                                text-anchor="middle">SERVICIOS</text>
+                            <text x="440" y="30" fill="#94A3B8" font-size="9" font-weight="700"
+                                text-anchor="middle">DESPACHO</text>
+
+                            <text x="65" y="215" fill="#94A3B8" font-size="9" font-weight="700"
+                                text-anchor="middle">MANTENIMIENTO</text>
+                            <text x="190" y="215" fill="#94A3B8" font-size="9" font-weight="700"
+                                text-anchor="middle">ALMACÉN</text>
+                            <text x="325" y="215" fill="#94A3B8" font-size="9" font-weight="700"
+                                text-anchor="middle">PLANTA PISCO</text>
+                            <text x="440" y="215" fill="#94A3B8" font-size="9" font-weight="700"
+                                text-anchor="middle">OFICINAS</text>
+                        </svg>
+
+                        <!-- Radial gradients representing risks (Heat zones overlay) -->
+                        <div class="heat-zone heat-zone--red" style="left: 17%; top: 62%;"></div>
+                        <div class="heat-zone heat-zone--orange" style="left: 45%; top: 48%;"></div>
+                        <div class="heat-zone heat-zone--yellow" style="left: 70%; top: 58%;"></div>
+                        <div class="heat-zone heat-zone--green" style="left: 85%; top: 28%;"></div>
+                        <div class="heat-zone heat-zone--yellow" style="left: 32%; top: 38%;"></div>
+
+                        <!-- Camera/Marker icons -->
+                        <div class="map-marker-icon marker--alert" style="left: 17%; top: 62%;">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                                <path
+                                    d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+                                <line x1="12" y1="9" x2="12" y2="13" />
+                                <circle cx="12" cy="17" r="0.5" />
+                            </svg>
+                        </div>
+                        <div class="map-marker-icon marker--normal" style="left: 45%; top: 48%;">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                                <circle cx="12" cy="12" r="10" />
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="map-legend">
+                        <div class="map-legend__item"><span class="legend-dot"
+                                style="background-color: var(--red-500);"></span> Riesgo crítico</div>
+                        <div class="map-legend__item"><span class="legend-dot"
+                                style="background-color: var(--orange-500);"></span> Riesgo alto</div>
+                        <div class="map-legend__item"><span class="legend-dot"
+                                style="background-color: var(--yellow-500);"></span> Riesgo medio</div>
+                        <div class="map-legend__item"><span class="legend-dot"
+                                style="background-color: var(--green-500);"></span> Riesgo bajo</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Detección con IA (Cámaras) -->
+            <div class="card" id="cardDeteccionIA">
+                <div class="card__title">
+                    Detección con IA (cámaras)
+                </div>
+                <div class="detections-list">
+                    <!-- Detección 1 -->
+                    <div class="detection-item">
+                        <div class="detection-thumb thumb-casco">
+                            <div class="thumb-bounding-box bounding-box--red"
+                                style="width: 25%; height: 35%; top: 12%; left: 35%;"></div>
+                            <span class="camera-badge">Cám 3</span>
+                        </div>
+                        <div class="detection-info">
+                            <div class="detection-meta">
+                                <span class="detection-title">Uso de EPP</span>
+                                <span class="detection-time">08:15</span>
+                            </div>
+                            <p class="detection-desc">Sin casco detectado - Laminación</p>
+                        </div>
+                    </div>
+
+                    <!-- Detección 2 -->
+                    <div class="detection-item">
+                        <div class="detection-thumb thumb-guantes">
+                            <div class="thumb-bounding-box bounding-box--yellow"
+                                style="width: 30%; height: 30%; top: 40%; left: 25%;"></div>
+                            <span class="camera-badge">Cám 1</span>
+                        </div>
+                        <div class="detection-info">
+                            <div class="detection-meta">
+                                <span class="detection-title">Uso de EPP</span>
+                                <span class="detection-time">08:12</span>
+                            </div>
+                            <p class="detection-desc">Sin guantes detectados - Acería</p>
+                        </div>
+                    </div>
+
+                    <!-- Detección 3 -->
+                    <div class="detection-item">
+                        <div class="detection-thumb thumb-zona">
+                            <div class="thumb-bounding-box bounding-box--red"
+                                style="width: 70%; height: 70%; top: 15%; left: 15%;"></div>
+                            <span class="camera-badge">Cám 2</span>
+                        </div>
+                        <div class="detection-info">
+                            <div class="detection-meta">
+                                <span class="detection-title text-danger">Zona restringida</span>
+                                <span class="detection-time">08:05</span>
+                            </div>
+                            <p class="detection-desc">Persona no autorizada - Mantenimiento</p>
+                        </div>
+                    </div>
+                </div>
+                <a href="#" class="card__link" id="linkDetecciones" style="margin-top: 8px;">
+                    Ver todas las detecciones
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round" style="width:14px;height:14px;">
+                        <line x1="5" y1="12" x2="19" y2="12" />
+                        <polyline points="12 5 19 12 12 19" />
+                    </svg>
+                </a>
+            </div>
+
+        </section>
+
+        <!-- ========== BOTTOM ROW ========== -->
+        <section class="security-grid--bottom" id="bottomRow">
+
+            <!-- Alertas activas -->
+            <div class="card" id="cardAlertasActivas">
+                <div class="card__title">Alertas de seguridad activas</div>
+                <div class="active-alerts-list">
+                    <div class="active-alert-item">
+                        <div class="active-alert-icon active-alert-icon--red">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                            </svg>
+                        </div>
+                        <div class="active-alert-info">
+                            <span class="active-alert-count text-red">4</span>
+                            <span class="active-alert-label">Críticas</span>
+                        </div>
+                    </div>
+                    <div class="active-alert-item">
+                        <div class="active-alert-icon active-alert-icon--orange">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                                <path
+                                    d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+                            </svg>
+                        </div>
+                        <div class="active-alert-info">
+                            <span class="active-alert-count text-orange">6</span>
+                            <span class="active-alert-label">Altas</span>
+                        </div>
+                    </div>
+                    <div class="active-alert-item">
+                        <div class="active-alert-icon active-alert-icon--yellow">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                                <polygon points="12 2 2 22 22 22" />
+                            </svg>
+                        </div>
+                        <div class="active-alert-info">
+                            <span class="active-alert-count text-yellow">8</span>
+                            <span class="active-alert-label">Medias</span>
+                        </div>
+                    </div>
+                    <div class="active-alert-item">
+                        <div class="active-alert-icon active-alert-icon--green">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                                <circle cx="12" cy="12" r="10" />
+                                <polyline points="12 6 12 12 16 14" />
+                            </svg>
+                        </div>
+                        <div class="active-alert-info">
+                            <span class="active-alert-count text-green">5</span>
+                            <span class="active-alert-label">Bajas</span>
+                        </div>
+                    </div>
+                </div>
+                <a href="#" class="card__link" id="linkAlertasSeguridad" style="margin-top: 14px;">
+                    Ver todas las alertas
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round" style="width:14px;height:14px;">
+                        <line x1="5" y1="12" x2="19" y2="12" />
+                        <polyline points="12 5 19 12 12 19" />
+                    </svg>
+                </a>
+            </div>
+
+            <!-- Tipos de incidentes -->
+            <div class="card" id="cardTiposIncidentes">
+                <div class="card__title">Tipos de incidentes (mes)</div>
+                <div class="donut-section">
+                    <div class="donut-wrapper" style="width: 100px; height: 100px;">
+                        <svg viewBox="0 0 120 120">
+                            <!-- Background circle -->
+                            <circle cx="60" cy="60" r="48" fill="none" stroke="#E2E8F0" stroke-width="12" />
+
+                            <!-- Golpes – 33% (blue) -> bottom -->
+                            <circle cx="60" cy="60" r="48" fill="none" stroke="#2264B5" stroke-width="12"
+                                stroke-dasharray="301.59" stroke-dashoffset="301.59" class="donut-segment"
+                                data-target="100" />
+
+                            <!-- Caídas – 28% (orange) -> covers up to 67% -->
+                            <circle cx="60" cy="60" r="48" fill="none" stroke="#F97316" stroke-width="12"
+                                stroke-dasharray="301.59" stroke-dashoffset="301.59" class="donut-segment"
+                                data-target="67" />
+
+                            <!-- Cortes – 22% (green) -> covers up to 39% -->
+                            <circle cx="60" cy="60" r="48" fill="none" stroke="#22C55E" stroke-width="12"
+                                stroke-dasharray="301.59" stroke-dashoffset="301.59" class="donut-segment"
+                                data-target="39" />
+
+                            <!-- Otros – 17% (grey) -> covers up to 17% -->
+                            <circle cx="60" cy="60" r="48" fill="none" stroke="#94A3B8" stroke-width="12"
+                                stroke-dasharray="301.59" stroke-dashoffset="301.59" class="donut-segment"
+                                data-target="17" />
+                        </svg>
+                    </div>
+                    <div class="donut-legend" style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; flex: 1;">
+                        <div class="donut-legend__item" style="font-size: 0.72rem;">
+                            <span class="donut-legend__dot" style="background-color: #2264B5;"></span> Golpes <span
+                                class="donut-legend__pct">33%</span>
+                        </div>
+                        <div class="donut-legend__item" style="font-size: 0.72rem;">
+                            <span class="donut-legend__dot" style="background-color: #F97316;"></span> Caídas <span
+                                class="donut-legend__pct">28%</span>
+                        </div>
+                        <div class="donut-legend__item" style="font-size: 0.72rem;">
+                            <span class="donut-legend__dot" style="background-color: #22C55E;"></span> Cortes <span
+                                class="donut-legend__pct">22%</span>
+                        </div>
+                        <div class="donut-legend__item" style="font-size: 0.72rem;">
+                            <span class="donut-legend__dot" style="background-color: #94A3B8;"></span> Otros <span
+                                class="donut-legend__pct">17%</span>
+                        </div>
+                    </div>
+                </div>
+                <a href="#" class="card__link" id="linkIncidentesDetalle" style="margin-top: 14px;">
+                    Ver detalle de incidentes
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round" style="width:14px;height:14px;">
+                        <line x1="5" y1="12" x2="19" y2="12" />
+                        <polyline points="12 5 19 12 12 19" />
+                    </svg>
+                </a>
+            </div>
+
+            <!-- Cumplimiento por área -->
+            <div class="card" id="cardCumplimientoArea">
+                <div class="card__title">Cumplimiento por área</div>
+                <div class="metas-list" style="gap: 8px;">
+                    <!-- Acería -->
+                    <div class="meta-item">
+                        <span class="meta-item__label" style="font-size: 0.75rem; font-weight:600;">Acería</span>
+                        <span class="meta-item__change" style="visibility: hidden;">+0%</span>
+                        <div class="meta-item__bar-wrap">
+                            <div class="meta-item__bar" style="height: 6px;">
+                                <div class="meta-item__bar-fill" data-width="92"
+                                    style="width:0%; background-color:#22C55E;"></div>
+                            </div>
+                            <span class="meta-item__bar-value" style="font-size: 0.75rem; font-weight:700;">92%</span>
+                        </div>
+                    </div>
+                    <!-- Laminación -->
+                    <div class="meta-item">
+                        <span class="meta-item__label" style="font-size: 0.75rem; font-weight:600;">Laminación</span>
+                        <span class="meta-item__change" style="visibility: hidden;">+0%</span>
+                        <div class="meta-item__bar-wrap">
+                            <div class="meta-item__bar" style="height: 6px;">
+                                <div class="meta-item__bar-fill" data-width="88"
+                                    style="width:0%; background-color:#22C55E;"></div>
+                            </div>
+                            <span class="meta-item__bar-value" style="font-size: 0.75rem; font-weight:700;">88%</span>
+                        </div>
+                    </div>
+                    <!-- Mantenimiento -->
+                    <div class="meta-item">
+                        <span class="meta-item__label" style="font-size: 0.75rem; font-weight:600;">Mantenimiento</span>
+                        <span class="meta-item__change" style="visibility: hidden;">+0%</span>
+                        <div class="meta-item__bar-wrap">
+                            <div class="meta-item__bar" style="height: 6px;">
+                                <div class="meta-item__bar-fill" data-width="76"
+                                    style="width:0%; background-color:#22C55E;"></div>
+                            </div>
+                            <span class="meta-item__bar-value" style="font-size: 0.75rem; font-weight:700;">76%</span>
+                        </div>
+                    </div>
+                    <!-- Planta Pisco -->
+                    <div class="meta-item">
+                        <span class="meta-item__label" style="font-size: 0.75rem; font-weight:600;">Planta Pisco</span>
+                        <span class="meta-item__change" style="visibility: hidden;">+0%</span>
+                        <div class="meta-item__bar-wrap">
+                            <div class="meta-item__bar" style="height: 6px;">
+                                <div class="meta-item__bar-fill" data-width="82"
+                                    style="width:0%; background-color:#22C55E;"></div>
+                            </div>
+                            <span class="meta-item__bar-value" style="font-size: 0.75rem; font-weight:700;">82%</span>
+                        </div>
+                    </div>
+                </div>
+                <a href="#" class="card__link" id="linkAreaDetalle" style="margin-top: 14px;">
+                    Ver detalle por área
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round" style="width:14px;height:14px;">
+                        <line x1="5" y1="12" x2="19" y2="12" />
+                        <polyline points="12 5 19 12 12 19" />
+                    </svg>
+                </a>
+            </div>
+
+            <!-- Sensores IoT conectados -->
+            <div class="card" id="cardSensoresIoT">
+                <div class="card__title">Sensores IoT conectados</div>
+                <div class="systems-list" style="gap: 8px;">
+                    <!-- Gases -->
+                    <div class="system-item" style="padding-bottom: 6px;">
+                        <div class="system-item__left">
+                            <span class="system-item__name"
+                                style="font-size:0.75rem; font-weight:600; color:var(--gray-700);">Detectores de
+                                gases</span>
+                        </div>
+                        <span class="text-semibold" style="font-size:0.75rem; color:var(--green-500);">24/24</span>
+                    </div>
+                    <!-- Temp -->
+                    <div class="system-item" style="padding-bottom: 6px;">
+                        <div class="system-item__left">
+                            <span class="system-item__name"
+                                style="font-size:0.75rem; font-weight:600; color:var(--gray-700);">Sensores de
+                                temperatura</span>
+                        </div>
+                        <span class="text-semibold" style="font-size:0.75rem; color:var(--green-500);">36/36</span>
+                    </div>
+                    <!-- Cam -->
+                    <div class="system-item" style="padding-bottom: 6px;">
+                        <div class="system-item__left">
+                            <span class="system-item__name"
+                                style="font-size:0.75rem; font-weight:600; color:var(--gray-700);">Cámaras IA</span>
+                        </div>
+                        <span class="text-semibold" style="font-size:0.75rem; color:var(--green-500);">48/48</span>
+                    </div>
+                    <!-- Wearables -->
+                    <div class="system-item" style="padding-bottom: 6px;">
+                        <div class="system-item__left">
+                            <span class="system-item__name"
+                                style="font-size:0.75rem; font-weight:600; color:var(--gray-700);">Wearables</span>
+                        </div>
+                        <span class="text-semibold" style="font-size:0.75rem; color:var(--green-500);">120/120</span>
+                    </div>
+                </div>
+                <a href="#" class="card__link" id="linkSensoresDetalle" style="margin-top: 14px;">
+                    Ver red de sensores
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round" style="width:14px;height:14px;">
+                        <line x1="5" y1="12" x2="19" y2="12" />
+                        <polyline points="12 5 19 12 12 19" />
+                    </svg>
+                </a>
+            </div>
+
+        </section>
+
+        <!-- ========== ALERT BANNER ========== -->
+        <div class="security-alert-banner">
+            <svg class="alert-banner-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10" />
+                <line x1="12" y1="16" x2="12" y2="12" />
+                <line x1="12" y1="8" x2="12.01" y2="8" />
+            </svg>
+            <p class="alert-banner-text">La IA analiza continuamente datos de cámaras, sensores y reportes para prevenir
+                accidentes y proteger a nuestro personal.</p>
+        </div>
+
+    </main>
+
+    <script src="js/seguridad.js"></script>
+</body>
+
+</html>

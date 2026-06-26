@@ -1,0 +1,399 @@
+/* ============================================
+   Aceros Arequipa – CSS de Pantalla Reportes
+   ============================================ */
+
+/* ---------- Header Actions ---------- */
+.header-action-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background-color: var(--white);
+    border: 1px solid var(--gray-200);
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--gray-700);
+    transition: var(--transition);
+}
+
+.header-action-btn:hover {
+    background-color: var(--gray-50);
+    border-color: var(--gray-300);
+    color: var(--gray-900);
+}
+
+.header-action-btn svg {
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
+}
+
+.header-action-btn--primary {
+    background-color: var(--blue-600) !important;
+    color: var(--white) !important;
+    border-color: var(--blue-600) !important;
+}
+
+.header-action-btn--primary:hover {
+    background-color: var(--blue-700) !important;
+}
+
+/* ---------- Grid Layouts ---------- */
+.predictions-section-title {
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: var(--gray-500);
+    margin-bottom: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+}
+
+.reports-grid--top {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr) 1.4fr;
+    gap: 14px;
+    margin-bottom: 20px;
+}
+
+.reports-grid--mid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr;
+    gap: 14px;
+    margin-bottom: 20px;
+}
+
+.reports-grid--bottom {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 14px;
+    margin-bottom: 20px;
+}
+
+/* ---------- Avance Gauge (Card 5) ---------- */
+.card--gauge-card {
+    padding: 16px !important;
+}
+
+.gauge-card-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 100%;
+    gap: 12px;
+}
+
+.gauge-card-left {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 6px;
+}
+
+.gauge-title {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--gray-500);
+    line-height: 1.3;
+}
+
+.gauge-trend {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 0.7rem;
+    font-weight: 600;
+}
+
+.gauge-card-right {
+    flex-shrink: 0;
+}
+
+.radial-gauge-wrapper {
+    position: relative;
+    width: 72px;
+    height: 72px;
+}
+
+.radial-gauge-wrapper svg {
+    width: 100%;
+    height: 100%;
+    transform: rotate(-90deg);
+}
+
+.radial-gauge-center {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.radial-gauge-val {
+    font-size: 1.1rem;
+    font-weight: 800;
+    color: var(--gray-900);
+    line-height: 1;
+}
+
+.radial-gauge-lbl {
+    font-size: 0.52rem;
+    color: var(--gray-400);
+    text-align: center;
+    margin-top: 1px;
+    line-height: 1.1;
+}
+
+/* ---------- Chart general variables ---------- */
+.chart-y-axis-label {
+    font-size: 0.72rem;
+    color: var(--gray-400);
+    margin-bottom: 8px;
+}
+
+.line-chart-container {
+    padding-left: 28px;
+    margin-top: 10px;
+}
+
+.line-chart-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+.chart-grid-line {
+    position: absolute;
+    left: 0;
+    right: 0;
+    border-top: 1px dashed var(--gray-200);
+    width: 100%;
+}
+
+.chart-grid-val {
+    position: absolute;
+    left: -28px;
+    transform: translateY(-50%);
+    font-size: 0.7rem;
+    color: var(--gray-400);
+    width: 24px;
+    text-align: right;
+}
+
+.line-chart-svg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 2;
+    overflow: visible;
+}
+
+.chart-x-axis {
+    display: flex;
+    justify-content: space-between;
+    padding-top: 8px;
+    color: var(--gray-400);
+    font-size: 0.72rem;
+}
+
+.legend-row {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    margin-top: 12px;
+    font-size: 0.75rem;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--gray-600);
+}
+
+.legend-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+.legend-line-dashed {
+    width: 14px;
+    height: 0;
+    display: inline-block;
+}
+
+/* ---------- Executive Summary List ---------- */
+.resumen-bullet-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 8px;
+    padding-left: 16px;
+}
+
+.resumen-bullet-list li {
+    font-size: 0.8rem;
+    color: var(--gray-700);
+    line-height: 1.4;
+}
+
+/* ---------- Recommendations IA ---------- */
+.recommendations-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.rec-item {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--gray-100);
+}
+
+.rec-item:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.rec-title {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--gray-800);
+}
+
+.rec-badge {
+    font-size: 0.68rem;
+    font-weight: 700;
+    padding: 2px 6px;
+    border-radius: 4px;
+    width: fit-content;
+}
+
+.badge--green {
+    background-color: var(--green-100);
+    color: var(--green-500);
+}
+
+.badge--orange {
+    background-color: var(--orange-100);
+    color: var(--orange-500);
+}
+
+/* ---------- Comparative Table ---------- */
+.comparative-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.comparative-table th {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    color: var(--gray-400);
+    font-weight: 600;
+    padding: 10px 8px;
+    border-bottom: 1px solid var(--gray-200);
+}
+
+.comparative-table td {
+    padding: 11px 8px;
+    font-size: 0.8rem;
+    color: var(--gray-700);
+    border-bottom: 1px solid var(--gray-100);
+}
+
+.comparative-table tr:last-child td {
+    border-bottom: none;
+}
+
+.text-green {
+    color: var(--green-500);
+    font-weight: 600;
+}
+
+/* ---------- Dropdown filter in evolution title ---------- */
+#cardEvolucionKPI .dropdown-filter {
+    margin-top: 0;
+}
+
+#cardEvolucionKPI .dropdown-btn {
+    border-radius: 6px;
+    padding: 4px 8px;
+    font-size: 0.7rem;
+}
+
+#cardEvolucionKPI .line-chart-container {
+    padding-right: 28px;
+    /* space for double axis */
+}
+
+.security-alert-banner {
+    margin-top: 10px;
+    padding: 8px 12px;
+    border: 1px solid var(--gray-200);
+    border-radius: 6px;
+    border-left: 4px solid var(--blue-600);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.alert-banner-icon {
+    flex-shrink: 0;
+}
+
+.alert-banner-text {
+    font-size: 0.7rem;
+    line-height: 1.3;
+    margin: 0;
+    color: var(--gray-700);
+}
+
+/* ---------- Responsive Breakpoints ---------- */
+@media (max-width: 1280px) {
+    .reports-grid--top {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    #cardGaugeAvance {
+        grid-column: span 2;
+    }
+
+    .reports-grid--mid {
+        grid-template-columns: 1.5fr 1fr;
+    }
+
+    #cardRecomendacionesIA {
+        grid-column: span 2;
+    }
+}
+
+@media (max-width: 1024px) {
+    .reports-grid--mid {
+        grid-template-columns: 1fr;
+    }
+
+    #cardRecomendacionesIA {
+        grid-column: span 1;
+    }
+
+    .reports-grid--bottom {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .reports-grid--top {
+        grid-template-columns: 1fr;
+    }
+
+    #cardGaugeAvance {
+        grid-column: span 1;
+    }
+}
